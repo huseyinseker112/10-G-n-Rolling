@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#04070d">
+<title>10 Günlük Kasa</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#04070d;--surf:#0a0f1c;--surf2:#101829;--surf3:#162238;--bdr:#1b273d;--bdr2:#2a3c5c;--txt:#f8fafc;--sub:#94a3b8;--mut:#64748b;--pri:#38bdf8;--pri-bg:rgba(14,165,233,.15);--grn:#10b981;--grn-bg:rgba(16,185,129,.15);--red:#ef4444;--red-bg:rgba(239,68,68,.15);--amb:#f59e0b;--amb-bg:rgba(245,158,11,.15)}
+html,body{overflow-x:hidden;scroll-behavior:auto}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;background:radial-gradient(120% 45% at 50% -8%,rgba(14,165,233,.22) 0%,transparent 60%),var(--bg);color:var(--txt);padding-bottom:44px;user-select:none;min-height:100vh}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;background:rgba(4,7,13,.86);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(42,60,92,.5);position:sticky;top:0;z-index:30}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#0284c7,#0ea5e9 45%,#10b981);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:#fff;box-shadow:0 6px 18px rgba(14,165,233,.35)}
+.btxt{display:flex;flex-direction:column;gap:2px}
+.title{font-weight:800;font-size:15.5px;display:flex;align-items:center;gap:7px}
+.ver{font-size:9.5px;font-weight:800;padding:1.5px 6px;border-radius:6px;background:var(--pri-bg);color:var(--pri);border:1px solid rgba(56,189,248,.28)}
+.subt{font-size:10.5px;color:var(--sub);display:flex;align-items:center;gap:6px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--grn);box-shadow:0 0 8px var(--grn);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.menu-btn{width:38px;height:38px;border-radius:12px;border:1px solid var(--bdr2);background:linear-gradient(180deg,var(--surf3),var(--surf2));color:var(--txt);font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.hero{margin:12px 14px 8px;padding:14px;border-radius:18px;background:linear-gradient(160deg,rgba(22,34,56,.92),rgba(10,15,28,.98));border:1px solid rgba(56,189,248,.28);box-shadow:0 12px 28px rgba(0,0,0,.42)}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:12px}
+.hlbl{font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--sub);font-weight:700;margin-bottom:3px}
+.hval{font-size:24px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums}
+.roi-pill{padding:4px 9px;border-radius:9px;font-size:11px;font-weight:800;background:rgba(148,163,184,.12);color:var(--sub);border:1px solid rgba(148,163,184,.2);font-variant-numeric:tabular-nums}
+.roi-pill.pos{background:var(--grn-bg);color:#34d399;border-color:rgba(16,185,129,.35)}
+.roi-pill.neg{background:var(--red-bg);color:#f87171;border-color:rgba(239,68,68,.35)}
+.hero-sub{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:10px;border-top:1px solid rgba(42,60,92,.45)}
+.hmini{background:rgba(4,7,13,.55);border:1px solid rgba(27,39,61,.9);border-radius:11px;padding:8px 10px}
+.hmini span{display:block;font-size:10px;color:var(--mut);font-weight:600;margin-bottom:2px}
+.hmini b{font-size:13px;font-weight:800;color:var(--txt);font-variant-numeric:tabular-nums}
+.pos{color:var(--grn)!important}.neg{color:var(--red)!important}
+.days{display:flex;gap:7px;overflow-x:auto;padding:6px 14px 10px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.dbtn{flex:0 0 auto;padding:8px 13px;border-radius:13px;border:1px solid var(--bdr);background:var(--surf);color:var(--sub);font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px}
+.dbtn .dpip{width:6px;height:6px;border-radius:50%;background:var(--bdr2)}
+.dbtn.haswin .dpip{background:var(--grn);box-shadow:0 0 6px var(--grn)}
+.dbtn.haslive .dpip{background:var(--amb);box-shadow:0 0 6px var(--amb)}
+.dbtn.act{background:linear-gradient(135deg,rgba(14,165,233,.3),rgba(16,185,129,.18));border-color:var(--pri);color:#fff;box-shadow:0 5px 15px rgba(14,165,233,.28)}
+.dbar{margin:0 14px 10px;padding:10px 13px;background:linear-gradient(180deg,var(--surf2),var(--surf));border:1px solid var(--bdr);border-radius:14px;display:flex;flex-direction:column;gap:8px}
+.dbar-top{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--sub)}
+.dbar-top b{color:var(--txt);font-variant-numeric:tabular-nums}
+.dprog{display:flex;align-items:center;gap:9px}
+.dtrack{flex:1;height:6px;background:var(--bg);border:1px solid var(--bdr);border-radius:6px;overflow:hidden;display:flex}
+.dfill-w{height:100%;background:linear-gradient(90deg,#10b981,#34d399)}
+.dfill-l{height:100%;background:var(--red)}
+.dplbl{font-size:10px;color:var(--sub);font-weight:700}
+.flts{display:flex;gap:6px;padding:0 14px 12px;overflow-x:auto;scrollbar-width:none}
+.flts::-webkit-scrollbar{display:none}
+.fbtn{padding:6px 11px;border-radius:10px;border:1px solid var(--bdr);background:var(--surf);color:var(--sub);font-size:11px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.fbtn .cnt{background:rgba(148,163,184,.12);color:var(--sub);padding:1.5px 6px;border-radius:6px;font-size:10px;font-weight:800}
+.fbtn.act{background:var(--surf3);color:#fff;border-color:var(--bdr2)}
+.fbtn.act .cnt{background:var(--pri-bg);color:var(--pri)}
+.list{padding:0 14px;display:flex;flex-direction:column;gap:12px}
+.card{background:linear-gradient(180deg,var(--surf2),var(--surf));border:1px solid var(--bdr);border-left:4px solid var(--bdr2);border-radius:16px;padding:13px 14px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.card.live{border-color:rgba(245,158,11,.38);border-left-color:var(--amb)}
+.card.won{border-color:rgba(16,185,129,.45);border-left-color:var(--grn);background:linear-gradient(180deg,rgba(16,185,129,.15),var(--surf))}
+.card.lost{border-color:rgba(239,68,68,.42);border-left-color:var(--red);background:linear-gradient(180deg,rgba(239,68,68,.13),var(--surf))}
+.chead{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--sub);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(27,39,61,.9)}
+.cslot{display:flex;align-items:center;gap:7px}
+.slotno{background:var(--pri-bg);border:1px solid rgba(56,189,248,.32);color:var(--pri);font-weight:800;font-size:11px;padding:2px 8px;border-radius:7px}
+.badge{padding:3px 9px;border-radius:7px;font-weight:800;font-size:10px;background:#182338;color:var(--sub);border:1px solid var(--bdr)}
+.badge.live{background:var(--amb-bg);color:#fbbf24;border-color:rgba(245,158,11,.42)}
+.badge.won{background:var(--grn-bg);color:#34d399;border-color:rgba(16,185,129,.42)}
+.badge.lost{background:var(--red-bg);color:#f87171;border-color:rgba(239,68,68,.42)}
+.mrow{display:flex;justify-content:space-between;align-items:center;padding:7px 0;gap:10px}
+.mrow+.mrow{border-top:1px dashed rgba(42,60,92,.6)}
+.mleft{flex:1;min-width:0}
+.mname{font-size:13px;font-weight:700;color:var(--txt);line-height:1.35}
+.msub{font-size:11px;color:var(--mut);margin-top:5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ltag{background:rgba(148,163,184,.1);border:1px solid rgba(148,163,184,.16);color:var(--sub);padding:2px 7px;border-radius:6px;font-size:10px;font-weight:600}
+.mkt{background:var(--pri-bg);border:1px solid rgba(56,189,248,.3);color:var(--pri);padding:2px 8px;border-radius:6px;font-size:10px;font-weight:800}
+.aitag{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.28);color:#34d399;padding:2px 6px;border-radius:6px;font-size:9.5px;font-weight:800}
+.mright{text-align:right;min-width:76px;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.mscr{font-size:12px;font-weight:800;color:var(--sub);font-variant-numeric:tabular-nums}
+.mscr.has{background:var(--grn-bg);border:1px solid rgba(16,185,129,.38);color:#34d399;padding:1.5px 7px;border-radius:6px}
+.mtime{font-size:10px;color:var(--mut)}
+.modd{font-size:11px;color:#fff;font-weight:800;background:linear-gradient(180deg,var(--surf3),var(--surf2));border:1px solid var(--bdr2);padding:2px 8px;border-radius:7px;font-variant-numeric:tabular-nums}
+.cfoot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding:9px 11px;border-radius:11px;background:rgba(4,7,13,.65);border:1px solid rgba(27,39,61,.9);font-size:11.5px;color:var(--sub)}
+.cfoot b{color:var(--txt);font-variant-numeric:tabular-nums;font-size:12.5px}
+.cfoot b.pos{color:var(--grn);font-size:13.5px;font-weight:800}
+.drop{position:fixed;top:60px;right:14px;width:284px;background:rgba(10,15,28,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--bdr2);border-radius:18px;padding:8px;z-index:50;display:none;box-shadow:0 24px 52px rgba(0,0,0,.85)}
+.drop.open{display:block}
+.ditem{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;cursor:pointer;color:var(--txt)}
+.ditem:active{background:var(--surf3)}
+.dico{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.dtxt{flex:1}.dtit{font-size:13px;font-weight:600}.dsub{font-size:10px;color:var(--mut)}
+.pill{font-size:10px;padding:3px 8px;border-radius:10px;font-weight:700;background:var(--grn-bg);color:#34d399}
+.pill.off{background:rgba(51,65,85,.45);color:var(--sub)}
+.stream{margin-top:6px;padding:9px 11px;border-radius:11px;background:var(--bg);border:1px solid var(--bdr);font-size:11px;color:var(--sub);display:flex;align-items:center;gap:7px}
+.modal{position:fixed;inset:0;background:rgba(2,4,9,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.mbox{width:100%;max-width:420px;background:var(--surf);border:1px solid var(--bdr2);border-radius:20px;padding:16px;max-height:88vh;overflow-y:auto}
+.mhdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.mtit{font-size:16px;font-weight:800}
+.xbtn{width:32px;height:32px;border-radius:9px;border:1px solid var(--bdr);background:var(--surf2);color:var(--sub);cursor:pointer}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);padding:4px;border-radius:12px;margin-bottom:12px;border:1px solid var(--bdr)}
+.tbtn{padding:8px;border-radius:9px;border:none;background:transparent;color:var(--sub);font-size:12px;font-weight:600;cursor:pointer}
+.tbtn.act{background:var(--surf3);color:#fff}
+.sumbox{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--bg);border:1px solid var(--bdr);border-radius:12px;padding:9px;margin-bottom:10px;text-align:center}
+.sumbox div span{display:block;font-size:10px;color:var(--mut);margin-bottom:2px}.sumbox div b{font-size:12px;color:var(--pri)}
+textarea.jbox{width:100%;height:130px;background:#03050a;border:1px solid var(--bdr);border-radius:12px;padding:10px;color:var(--pri);font-family:monospace;font-size:11px;resize:none;outline:none;margin-bottom:10px}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{padding:11px 12px;border-radius:11px;border:1px solid var(--bdr2);background:var(--surf3);color:#fff;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn.pri{background:linear-gradient(135deg,#0284c7,#0369a1);border-color:#0ea5e9;color:#fff;grid-column:1/-1}
+.btn.grn{background:var(--grn);border-color:#059669;color:#052e16}
+.msg{margin-top:8px;font-size:11px;color:#34d399;min-height:16px;text-align:center}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.sbox{background:var(--bg);border:1px solid var(--bdr);border-radius:12px;padding:11px}
+.slbl{font-size:10px;text-transform:uppercase;letter-spacing:.4px;color:var(--mut);margin-bottom:4px;font-weight:700}
+.sval{font-size:15px;font-weight:800;color:var(--txt);font-variant-numeric:tabular-nums}
+.barwrap{display:flex;flex-direction:column;gap:7px}
+.brow{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--sub)}
+.btrack{flex:1;height:8px;background:var(--bg);border:1px solid var(--bdr);border-radius:6px;overflow:hidden}
+.bfill{height:100%;background:linear-gradient(90deg,#0284c7,#10b981)}
+.empty{text-align:center;padding:34px 16px;color:var(--mut);font-size:13px;background:var(--surf);border:1px dashed var(--bdr);border-radius:14px}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="brand">
+    <div class="logo">10G</div>
+    <div class="btxt">
+      <div class="title">10 Günlük Kasa <span class="ver">AI PRO</span></div>
+      <div class="subt"><span class="dot"></span><span id="hdrLive">AI Motoru Tüm Ligleri Tarıyor...</span></div>
+    </div>
+  </div>
+  <button class="menu-btn" id="menuBtn">⋮</button>
+</div>
+<div class="hero">
+  <div class="hero-top">
+    <div><div class="hlbl">Güncel Toplam Kasa</div><div class="hval" id="stCurr">1.000,00 ₺</div></div>
+    <div class="roi-pill" id="stRoi">%0.00</div>
+  </div>
+  <div class="hero-sub">
+    <div class="hmini"><span>Başlangıç Kasası</span><b id="stStart">1.000,00 ₺</b></div>
+    <div class="hmini"><span>Net Kar / Zarar</span><b id="stNet">0,00 ₺</b></div>
+  </div>
+</div>
+<div class="days" id="dayTabs"></div>
+<div class="dbar" id="daySummary"></div>
+<div class="flts" id="fltTabs"></div>
+<div class="list" id="couponList"></div>
+
+<div class="drop" id="dropMenu">
+  <div class="ditem" onclick="openStats()"><div class="dico" style="background:#0284c722;color:#38bdf8">📊</div><div class="dtxt"><div class="dtit">İstatistik Özeti</div><div class="dsub">Kazanma oranı ve AI performansı</div></div></div>
+  <div class="ditem" onclick="toggleSound()"><div class="dico" style="background:#10b98122;color:#34d399">🔔</div><div class="dtxt"><div class="dtit">Ses & Bildirim</div><div class="dsub">Gol ve kupon uyarıları</div></div><span class="pill" id="sndPill">Açık</span></div>
+  <div class="ditem" onclick="testGoalSound()"><div class="dico" style="background:#f59e0b22;color:#fbbf24">⚽</div><div class="dtxt"><div class="dtit">Gol Sesini Test Et</div><div class="dsub">Bildirim sesini önizle</div></div></div>
+  <div class="ditem" onclick="forceRefresh()"><div class="dico" style="background:#8b5cf622;color:#a78bfa">🔄</div><div class="dtxt"><div class="dtit">AI Taramayı Şimdi Başlat</div><div class="dsub">Tüm dünya liglerini tara</div></div></div>
+  <div class="ditem" onclick="openBackup()"><div class="dico" style="background:#06b6d422;color:#22d3ee">⇄</div><div class="dtxt"><div class="dtit">JSON Yedekleme & Aktarım</div><div class="dsub">Dışa aktar, paylaş veya geri yükle</div></div></div>
+  <div class="stream"><span class="dot"></span><span id="streamInfo">Canlı Akış: Hazırlanıyor...</span></div>
+</div>
+
+<div class="modal" id="backupModal">
+  <div class="mbox">
+    <div class="mhdr"><div class="mtit">JSON Yedekleme & Aktarım</div><button class="xbtn" onclick="closeModals()">✕</button></div>
+    <div class="tabs">
+      <button class="tbtn act" id="tabExp" onclick="switchBTab('exp')">Dışa Aktar / Paylaş</button>
+      <button class="tbtn" id="tabImp" onclick="switchBTab('imp')">İçe Aktar / Geri Yükle</button>
+    </div>
+    <div id="paneExp">
+      <div class="sumbox">
+        <div><span>Boyut</span><b id="bkSize">0 KB</b></div>
+        <div><span>Güncel Kasa</span><b id="bkCash">1.000 ₺</b></div>
+        <div><span>Tamamlanan</span><b id="bkDone">0 / 100</b></div>
+      </div>
+      <textarea class="jbox" id="expArea" readonly></textarea>
+      <div class="bgrid">
+        <button class="btn pri" onclick="shareChooser()">📤 Paylaş</button>
+        <button class="btn" onclick="copyBackup()">📋 Panoya Kopyala</button>
+        <button class="btn" onclick="downloadTxt()">💾 .txt Dosyası İndir</button>
+      </div>
+      <div class="msg" id="expMsg"></div>
+    </div>
+    <div id="paneImp" style="display:none">
+      <textarea class="jbox" id="impArea" placeholder='{"data":...,"aiModel":...} yedeğini buraya yapıştırın'></textarea>
+      <div class="bgrid">
+        <button class="btn grn" onclick="restoreText()">✅ Metni Geri Yükle</button>
+        <button class="btn" onclick="pasteAndRestore()">📥 Panodan Yapıştır</button>
+        <button class="btn pri" onclick="document.getElementById('fileIn').click()">📂 Dosya Seç (.json / .txt)</button>
+        <input type="file" id="fileIn" accept=".json,.txt,application/json,text/plain" style="display:none" onchange="restoreFile(event)">
+      </div>
+      <div class="msg" id="impMsg"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="statsModal">
+  <div class="mbox">
+    <div class="mhdr"><div class="mtit">İstatistik Özeti</div><button class="xbtn" onclick="closeModals()">✕</button></div>
+    <div class="sgrid" id="statsGrid"></div>
+    <div class="barwrap" id="dayBars"></div>
+  </div>
+</div>
+
+<script>
+const MEM={};
+function sGet(k){try{const v=localStorage.getItem(k);if(v!==null)return v;}catch(e){}try{const v=sessionStorage.getItem(k);if(v!==null)return v;}catch(e){}return MEM[k]||null;}
+function sSet(k,v){MEM[k]=v;try{localStorage.setItem(k,v);}catch(e){}try{sessionStorage.setItem(k,v);}catch(e){}}
+
+const KEY_DATA='kasa10_v52',KEY_AI='kasa10_ai_weights',KEY_HIST='kasa10_odds_hist',KEY_SND='kasa10_snd',KEY_AUTO='kasa10_auto_bul',KEY_VIEW='kasa10_view_v1';
+const LEGACY=['kasa10_v51','kasa10_v50','kasa10_v49','kasa10_v48','kasa10_v47','kasa10_v46','kasa10_v45'];
+
+let state={start:1000,day:1,filter:'all',days:{}};
+let aiModel={weights:{"MS 1":1.06,"MS 2":1.03,"2.5 ÜST":1.14,"KG VAR":1.12,"1.5 ÜST":1.09},teamStats:{},settledCount:0,lastUpdated:Date.now()};
+let soundOn=sGet(KEY_SND)!=='0';
+let pool=[];
+
+if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}
+
+function scrollDayTabHorizontal(dt,actTab){
+  if(!dt||!actTab)return;
+  if(state.day===1){dt.scrollLeft=0;return;}
+  const dtRect=dt.getBoundingClientRect(),tabRect=actTab.getBoundingClientRect();
+  dt.scrollLeft=Math.max(0,(tabRect.left-dtRect.left)+dt.scrollLeft-(dt.clientWidth/2)+(tabRect.width/2));
+}
+
+function localDateStr(dtObj){
+  const d=dtObj||new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+
+function addDaysStr(baseStr,offset){
+  const [y,m,d]=baseStr.split('-').map(Number);
+  return localDateStr(new Date(y,m-1,d+offset));
+}
+
+function persistView(){
+  const v={d:state.day,f:state.filter};
+  sSet(KEY_VIEW,JSON.stringify(v));
+  try{let wn={};try{wn=JSON.parse(window.name||'{}');}catch(e){}if(typeof wn!=='object'||!wn)wn={};wn.kasa10View=v;window.name=JSON.stringify(wn);}catch(e){}
+  try{history.replaceState(null,'','#d='+state.day+'&f='+state.filter);}catch(e){}
+}
+
+function migrateAndLoad(){
+  let raw=sGet(KEY_DATA);
+  if(!raw){for(const lk of LEGACY){const old=sGet(lk);if(old){raw=old;sSet(KEY_DATA,old);break;}}}
+  if(raw){try{const p=JSON.parse(raw);if(p&&p.days)state=Object.assign(state,p);}catch(e){}}
+  state.day=1;state.filter='all';
+  const aiRaw=sGet(KEY_AI);
+  if(aiRaw){try{aiModel=Object.assign(aiModel,JSON.parse(aiRaw));if(!aiModel.teamStats)aiModel.teamStats={};}catch(e){}}
+  if(!state.days||Object.keys(state.days).length===0)initEmptyDays();
+  persistView();saveAll();
+}
+
+function initEmptyDays(){
+  const today=localDateStr();
+  state.days={};
+  for(let d=1;d<=10;d++){
+    const dk=addDaysStr(today,d-1);
+    state.days[d]={dateKey:dk,slots:[]};
+    for(let s=1;s<=10;s++){
+      state.days[d].slots.push({id:s,stake:100,status:'pending',matches:[
+        {id:'ph1_'+d+'_'+s,home:'AI Tüm Ligleri Tarıyor',away:'',league:'Otonom Analiz',market:'2.5 ÜST',odd:1.42,score:'-:-',time:fmtDateShort(dk),status:'pending',isPh:true},
+        {id:'ph2_'+d+'_'+s,home:'O Gün İçin Maç Bekleniyor',away:'',league:'Otonom Analiz',market:'KG VAR',odd:1.41,score:'-:-',time:fmtDateShort(dk),status:'pending',isPh:true}
+      ]});
+    }
+  }
+}
+
+function saveAll(){persistView();sSet(KEY_DATA,JSON.stringify(state));sSet(KEY_AI,JSON.stringify(aiModel));}
+function fmtTL(n){return Number(n||0).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₺';}
+function fmtDateShort(dk){if(!dk)return '';const p=dk.split('-');return p.length===3?p[2]+'/'+p[1]:dk;}
+
+function calcBankroll(){
+  let total=0;
+  for(let s=1;s<=10;s++){
+    let bank=100;
+    for(let d=1;d<=10;d++){
+      const slot=(state.days[d]&&state.days[d].slots||[]).find(x=>x.id===s);
+      if(!slot)continue;
+      slot.stake=bank;
+      const odd=slot.matches.reduce((a,m)=>a*(Number(m.odd)||1),1);
+      if(slot.status==='won')bank=Number((bank*odd).toFixed(2));
+      else if(slot.status==='lost')bank=100;
+    }
+    total+=bank;
+  }
+  return Number(total.toFixed(2));
+}
+
+function render(scrollTab){
+  const curr=calcBankroll(),net=curr-state.start,roi=state.start>0?((net/state.start)*100):0;
+  document.getElementById('stStart').textContent=fmtTL(state.start);
+  document.getElementById('stCurr').textContent=fmtTL(curr);
+  const nEl=document.getElementById('stNet');
+  nEl.textContent=(net>0?'+':'')+fmtTL(net);nEl.className=net>0?'pos':net<0?'neg':'';
+  const rEl=document.getElementById('stRoi');
+  rEl.textContent=(roi>0?'+':'')+'%'+roi.toFixed(2);rEl.className='roi-pill '+(roi>0?'pos':roi<0?'neg':'');
+
+  const dt=document.getElementById('dayTabs'),prevScroll=dt.scrollLeft;
+  dt.innerHTML='';
+  for(let d=1;d<=10;d++){
+    const dk=state.days[d]?.dateKey;
+    const dSlots=state.days[d]?.slots||[];
+    const hasWin=dSlots.some(x=>x.status==='won'),hasLive=dSlots.some(x=>x.status==='live');
+    const b=document.createElement('button');
+    b.className='dbtn'+(state.day===d?' act':'')+(hasLive?' haslive':hasWin?' haswin':'');
+    b.innerHTML=`<span class="dpip"></span><span>${d}. Gün${dk?' ('+fmtDateShort(dk)+')':''}</span>`;
+    b.onclick=()=>{state.day=d;saveAll();render(true);};
+    dt.appendChild(b);
+  }
+  if(scrollTab)scrollDayTabHorizontal(dt,dt.querySelector('.dbtn.act'));else dt.scrollLeft=prevScroll;
+
+  const slots=state.days[state.day]?.slots||[];
+  const counts={all:slots.length,live:0,pending:0,won:0,lost:0};
+  let dayStake=0,dayPot=0;
+  slots.forEach(s=>{
+    if(counts[s.status]!==undefined)counts[s.status]++;
+    dayStake+=Number(s.stake)||0;
+    dayPot+=(Number(s.stake)||0)*s.matches.reduce((a,m)=>a*(Number(m.odd)||1),1);
+  });
+  const wPct=(counts.won/(slots.length||1))*100,lPct=(counts.lost/(slots.length||1))*100;
+  document.getElementById('daySummary').innerHTML=`<div class="dbar-top"><span>${state.day}. Gün Havuzu: <b>${fmtTL(dayStake)}</b></span><span>Hedef: <b class="pos">${fmtTL(dayPot)}</b></span></div><div class="dprog"><div class="dtrack"><div class="dfill-w" style="width:${wPct}%"></div><div class="dfill-l" style="width:${lPct}%"></div></div><span class="dplbl">${counts.won}T / ${counts.lost}Y • ${counts.pending}B</span></div>`;
+
+  const flts=[['all','Tümü'],['live','Canlı'],['pending','Bekleyen'],['won','Tutan'],['lost','Yatan']];
+  const ft=document.getElementById('fltTabs');ft.innerHTML='';
+  flts.forEach(([k,lbl])=>{
+    const b=document.createElement('button');
+    b.className='fbtn'+(state.filter===k?' act':'');
+    b.innerHTML=`<span>${lbl}</span><span class="cnt">${counts[k]||0}</span>`;
+    b.onclick=()=>{state.filter=k;saveAll();render(false);};
+    ft.appendChild(b);
+  });
+
+  const list=document.getElementById('couponList');list.innerHTML='';
+  let shown=0;
+  slots.forEach(slot=>{
+    if(state.filter!=='all'&&slot.status!==state.filter)return;
+    shown++;
+    const totOdd=slot.matches.reduce((a,m)=>a*(Number(m.odd)||1),1),pot=(slot.stake*totOdd).toFixed(2);
+    const stMap={pending:['Bekleyen',''],live:['Canlı','live'],won:['Tutan','won'],lost:['Yatan','lost']};
+    const [stTxt,stCls]=stMap[slot.status]||['Bekleyen',''];
+    const card=document.createElement('div');
+    card.className='card '+stCls;
+    card.innerHTML=`<div class="chead"><div class="cslot"><span class="slotno">#${slot.id}</span><span>Basılan: <b>${fmtTL(slot.stake)}</b></span></div><span class="badge ${stCls}">${stTxt}</span></div>`+
+      slot.matches.map(m=>{
+        const hasScr=m.score&&m.score!=='-:-';
+        return `<div class="mrow"><div class="mleft"><div class="mname">${m.away?m.home+' - '+m.away:m.home}</div><div class="msub"><span class="ltag">${m.league}</span><span class="mkt">${m.market}</span>${m.conf?`<span class="aitag">AI %${m.conf}</span>`:''}</div></div><div class="mright"><div class="mscr ${hasScr?'has':''}">${m.score||'-:-'}</div><div class="mtime">${m.time||''}</div><div class="modd">@${Number(m.odd).toFixed(2)}</div></div></div>`;
+      }).join('')+
+      `<div class="cfoot"><span>Toplam Oran: <b>${totOdd.toFixed(2)}x</b></span><span>Olası Kazanç: <b class="pos">${fmtTL(pot)}</b></span></div>`;
+    list.appendChild(card);
+  });
+  if(shown===0)list.innerHTML='<div class="empty">Bu filtrede gösterilecek kupon bulunmuyor.</div>';
+  document.getElementById('sndPill').textContent=soundOn?'Açık':'Kapalı';
+  document.getElementById('sndPill').className='pill'+(soundOn?'':' off');
+}
+
+function playBeep(freq,dur){
+  if(!soundOn)return;
+  try{const ctx=new(window.AudioContext||window.webkitAudioContext)(),o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=freq;g.gain.value=0.12;o.connect(g);g.connect(ctx.destination);o.start();setTimeout(()=>{o.stop();ctx.close();},dur);}catch(e){}
+}
+function testGoalSound(){playBeep(523,140);setTimeout(()=>playBeep(659,140),150);setTimeout(()=>playBeep(784,260),300);}
+
+function xhrJson(url){
+  return new Promise((res,rej)=>{
+    const x=new XMLHttpRequest();x.open('GET',url,true);x.timeout=9500;
+    x.onload=()=>{if(x.status>=200&&x.status<300){try{res(JSON.parse(x.responseText));}catch(e){rej(e);}}else rej(x.status);};
+    x.onerror=rej;x.ontimeout=rej;x.send();
+  });
+}
+
+function learnFromHistory(team,gf,ga,won){
+  if(!team)return;
+  if(!aiModel.teamStats[team])aiModel.teamStats[team]={gp:0,gf:0,ga:0,w:0,btts:0,o25:0};
+  const s=aiModel.teamStats[team];
+  s.gp++;s.gf+=gf;s.ga+=ga;
+  if(won)s.w++;
+  if(gf>0&&ga>0)s.btts++;
+  if(gf+ga>=3)s.o25++;
+}
+
+function aiAnalyzeMatch(m){
+  const h=aiModel.teamStats[m.home]||{gp:4,gf:6,ga:5,w:2,btts:2,o25:2};
+  const a=aiModel.teamStats[m.away]||{gp:4,gf:5,ga:6,w:1,btts:2,o25:2};
+  const hGp=Math.max(1,h.gp),aGp=Math.max(1,a.gp);
+  const expGoals=((h.gf+a.ga)/hGp+(a.gf+h.ga)/aGp)/2;
+  const bttsRate=((h.btts/hGp)+(a.btts/aGp))/2;
+  const o25Rate=((h.o25/hGp)+(a.o25/aGp))/2;
+  const hForm=h.w/hGp,aForm=a.w/aGp;
+
+  const cands=[
+    {mkt:'2.5 ÜST',score:(expGoals/2.6)*0.55+o25Rate*0.45,odd:expGoals>2.9?1.36:1.44},
+    {mkt:'KG VAR',score:bttsRate*0.65+(Math.min(h.gf/hGp,a.gf/aGp))*0.35,odd:bttsRate>0.6?1.38:1.45},
+    {mkt:'1.5 ÜST',score:Math.min(0.95,(expGoals/1.8)*0.7+0.25),odd:1.34},
+    {mkt:'MS 1',score:(hForm-aForm+0.65)*0.85,odd:hForm>0.6?1.37:1.46},
+    {mkt:'MS 2',score:(aForm-hForm+0.55)*0.85,odd:aForm>0.6?1.40:1.48}
+  ];
+  cands.forEach(c=>{c.weighted=c.score*(aiModel.weights[c.mkt]||1);});
+  cands.sort((x,y)=>y.weighted-x.weighted);
+  const best=cands[0];
+  const conf=Math.min(92,Math.max(68,Math.round(best.score*86)));
+  return {market:best.mkt,odd:Number(best.odd.toFixed(2)),conf,rank:best.weighted};
+}
+
+async function fetchPool(){
+  const yr=new Date().getFullYear();
+  const sz=(yr-1)+'-'+String(yr).slice(2);
+  const nsz=yr+'-'+String(yr+1).slice(2);
+  const ofLeagues=[
+    ['en.1','Premier League'],['en.2','Championship'],['en.3','League One'],['en.4','League Two'],
+    ['es.1','LaLiga'],['es.2','Segunda División'],['it.1','Serie A'],['it.2','Serie B'],
+    ['de.1','Bundesliga'],['de.2','2. Bundesliga'],['de.3','3. Liga'],
+    ['fr.1','Ligue 1'],['fr.2','Ligue 2'],['pt.1','Primeira Liga'],['nl.1','Eredivisie'],
+    ['sco.1','Premiership'],['be.1','Pro League'],['tr.1','Süper Lig'],['at.1','Austrian Bundesliga'],
+    ['ch.1','Swiss Super League'],['gr.1','Super League Greece'],['dk.1','Danish Superliga'],
+    ['se.1','Allsvenskan'],['no.1','Eliteserien'],['br.1','Brasileirão'],['ar.1','Liga Profesional'],
+    ['mx.1','Liga MX'],['us.1','MLS'],['jp.1','J1 League'],['au.1','A-League'],
+    ['uefa.cl','Champions League'],['uefa.el','Europa League'],['uefa.ecl','Conference League']
+  ];
+  const todayStr=localDateStr();
+  const tasks=[];
+  ['bl1','bl2','bl3'].forEach(lg=>tasks.push(xhrJson('https://api.openligadb.de/getmatchdata/'+lg).then(arr=>({src:'OL',arr})).catch(()=>null)));
+  [0,1,2,3,4,5,6].forEach(off=>{
+    const dStr=addDaysStr(todayStr,off);
+    tasks.push(xhrJson('https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d='+dStr+'&s=Soccer').then(d=>({src:'SDB',d})).catch(()=>null));
+  });
+  ofLeagues.forEach(([code,name])=>{
+    tasks.push(xhrJson(`https://raw.githubusercontent.com/openfootball/football.json/master/${nsz}/${code}.json`).catch(()=>xhrJson(`https://raw.githubusercontent.com/openfootball/football.json/master/${sz}/${code}.json`)).then(d=>({src:'OF',name,d})).catch(()=>null));
+  });
+
+  const res=await Promise.all(tasks);
+  aiModel.teamStats={};
+  const map=new Map();
+  let olCnt=0,ofCnt=0,sdbCnt=0;
+
+  res.forEach(r=>{
+    if(!r)return;
+    if(r.src==='OL'&&Array.isArray(r.arr)){
+      r.arr.forEach(m=>{
+        const dt=(m.matchDateTimeUTC||m.matchDateTime||'').slice(0,10);
+        const fin=m.matchIsFinished;
+        const resObj=(m.matchResults||[]).slice(-1)[0];
+        if(fin&&resObj){
+          learnFromHistory(m.team1?.teamName,resObj.pointsTeam1,resObj.pointsTeam2,resObj.pointsTeam1>resObj.pointsTeam2);
+          learnFromHistory(m.team2?.teamName,resObj.pointsTeam2,resObj.pointsTeam1,resObj.pointsTeam2>resObj.pointsTeam1);
+        }
+        if(!dt||dt<todayStr)return;
+        const scr=resObj?`${resObj.pointsTeam1}:${resObj.pointsTeam2}`:'-:-';
+        const id='ol_'+m.matchID;
+        if(!map.has(id)){map.set(id,{id,date:dt,home:m.team1?.teamName||'Ev',away:m.team2?.teamName||'Dep',league:m.leagueName||'Bundesliga',score:scr,time:(m.matchDateTime||'').slice(11,16),status:fin?'finished':(scr!=='-:-'?'live':'pending')});olCnt++;}
+      });
+    }else if(r.src==='OF'&&r.d&&Array.isArray(r.d.matches)){
+      r.d.matches.forEach((m,i)=>{
+        const dt=m.date;
+        const ft=m.score&&Array.isArray(m.score.ft);
+        if(ft){
+          learnFromHistory(m.team1,m.score.ft[0],m.score.ft[1],m.score.ft[0]>m.score.ft[1]);
+          learnFromHistory(m.team2,m.score.ft[1],m.score.ft[0],m.score.ft[1]>m.score.ft[0]);
+        }
+        if(!dt||dt<todayStr)return;
+        const scr=ft?`${m.score.ft[0]}:${m.score.ft[1]}`:'-:-';
+        const id='of_'+r.name+'_'+dt+'_'+i;
+        if(!map.has(id)){map.set(id,{id,date:dt,home:m.team1,away:m.team2,league:r.name,score:scr,time:m.time||'18:00',status:ft?'finished':(scr!=='-:-'?'live':'pending')});ofCnt++;}
+      });
+    }else if(r.src==='SDB'&&r.d&&Array.isArray(r.d.events)){
+      r.d.events.forEach(ev=>{
+        const dt=ev.dateEvent;
+        if(!dt||dt<todayStr||!ev.strHomeTeam||!ev.strAwayTeam)return;
+        const hasS=ev.intHomeScore!==null&&ev.intAwayScore!==null&&ev.intHomeScore!==''&&ev.intAwayScore!=='';
+        const scr=hasS?`${ev.intHomeScore}:${ev.intAwayScore}`:'-:-';
+        const fin=(ev.strStatus||'').toLowerCase().includes('finish')||ev.strStatus==='FT';
+        const key='sdb_'+dt+'_'+ev.strHomeTeam.slice(0,6)+'_'+ev.strAwayTeam.slice(0,6);
+        const dup=Array.from(map.values()).some(x=>x.date===dt&&x.home.slice(0,5)===ev.strHomeTeam.slice(0,5));
+        if(!dup&&!map.has(key)){
+          map.set(key,{id:key,date:dt,home:ev.strHomeTeam,away:ev.strAwayTeam,league:ev.strLeague||'World Soccer',score:scr,time:(ev.strTime||'18:00').slice(0,5),status:fin?'finished':(hasS?'live':'pending')});
+          sdbCnt++;
+        }
+      });
+    }
+  });
+
+  pool=Array.from(map.values());
+  document.getElementById('streamInfo').textContent=`AI Akış: OpenLiga(${olCnt}) + OpenFootball(${ofCnt}) + SportsDB(${sdbCnt}) • ${pool.length} maç`;
+  document.getElementById('hdrLive').textContent=`AI Motoru Aktif • ${pool.length} Maç Analiz Edildi`;
+  assignStrictDailyFixtures();
+  settleMatches();
+  saveAll();
+  render(false);
+}
+
+function assignStrictDailyFixtures(){
+  const today=localDateStr();
+  const byDate={};
+  pool.forEach(m=>{if(!byDate[m.date])byDate[m.date]=[];byDate[m.date].push(m);});
+
+  for(let d=1;d<=10;d++){
+    const targetDate=addDaysStr(today,d-1);
+    const dayObj=state.days[d];
+    const dayMatches=(byDate[targetDate]||[]).map(m=>Object.assign({},m,{ai:aiAnalyzeMatch(m)})).sort((a,b)=>b.ai.rank-a.ai.rank);
+
+    if(dayObj.dateKey!==targetDate){
+      dayObj.dateKey=targetDate;
+      dayObj.slots.forEach(slot=>{
+        if(slot.status==='won'||slot.status==='lost')return;
+        slot.status='pending';
+        slot.matches=[
+          {id:'ph1_'+d+'_'+slot.id,home:'AI Tüm Ligleri Tarıyor',away:'',league:'Otonom Analiz',market:'2.5 ÜST',odd:1.42,score:'-:-',time:fmtDateShort(targetDate),status:'pending',isPh:true},
+          {id:'ph2_'+d+'_'+slot.id,home:'O Gün İçin Maç Bekleniyor',away:'',league:'Otonom Analiz',market:'KG VAR',odd:1.41,score:'-:-',time:fmtDateShort(targetDate),status:'pending',isPh:true}
+        ];
+      });
+    }
+
+    if(dayMatches.length<2)continue;
+    const usedIds=new Set();
+    dayObj.slots.forEach(slot=>{
+      if(slot.status==='won'||slot.status==='lost')return;
+      if(!slot.matches.some(m=>m.isPh)){
+        slot.matches.forEach(m=>usedIds.add(m.id));
+      }
+    });
+
+    dayObj.slots.forEach(slot=>{
+      if(slot.status==='won'||slot.status==='lost')return;
+      if(!slot.matches.some(m=>m.isPh))return;
+      const avail=dayMatches.filter(m=>!usedIds.has(m.id));
+      if(avail.length<2)return;
+      const m1=avail[0];
+      const m2=avail.find(x=>x.league!==m1.league)||avail[1];
+      usedIds.add(m1.id);usedIds.add(m2.id);
+      const o2=Number((2.00/m1.ai.odd).toFixed(2));
+      slot.matches=[
+        {id:m1.id,home:m1.home,away:m1.away,league:m1.league,market:m1.ai.market,odd:m1.ai.odd,conf:m1.ai.conf,score:m1.score,time:fmtDateShort(targetDate)+' '+m1.time,status:m1.status},
+        {id:m2.id,home:m2.home,away:m2.away,league:m2.league,market:m2.ai.market,odd:Math.max(1.30,Math.min(1.58,o2)),conf:m2.ai.conf,score:m2.score,time:fmtDateShort(targetDate)+' '+m2.time,status:m2.status}
+      ];
+    });
+  }
+}
+
+function settleMatches(){
+  const pMap=new Map(pool.map(m=>[m.id,m]));
+  let goalAlert=false;
+  for(let d=1;d<=10;d++){
+    (state.days[d]?.slots||[]).forEach(slot=>{
+      if(slot.status==='won'||slot.status==='lost')return;
+      let anyLive=false,allFin=true,allHit=true;
+      slot.matches.forEach(m=>{
+        const live=pMap.get(m.id);
+        if(live){if(live.score!==m.score&&live.score!=='-:-')goalAlert=true;m.score=live.score;m.status=live.status;}
+        if(m.status==='live')anyLive=true;
+        if(m.status!=='finished')allFin=false;
+        else{
+          const [g1,g2]=(m.score||'0:0').split(':').map(Number);
+          const tot=(g1||0)+(g2||0);
+          let hit=false;
+          if(m.market==='2.5 ÜST')hit=tot>=3;
+          else if(m.market==='1.5 ÜST')hit=tot>=2;
+          else if(m.market==='KG VAR')hit=g1>0&&g2>0;
+          else if(m.market==='MS 1')hit=g1>g2;
+          else if(m.market==='MS 2')hit=g2>g1;
+          if(!hit)allHit=false;
+        }
+      });
+      if(allFin&&slot.matches.every(m=>!m.isPh)){
+        slot.status=allHit?'won':'lost';
+        aiModel.settledCount++;
+        slot.matches.forEach(m=>{
+          const cur=aiModel.weights[m.market]||1;
+          aiModel.weights[m.market]=Number(Math.max(0.8,Math.min(1.4,cur+(allHit?0.02:-0.02))).toFixed(3));
+        });
+      }else if(anyLive)slot.status='live';
+    });
+  }
+  if(goalAlert)testGoalSound();
+}
+
+function getBackupString(){return JSON.stringify({data:state,aiModel},null,2);}
+
+function openBackup(){
+  document.getElementById('dropMenu').classList.remove('open');
+  const txt=getBackupString();
+  document.getElementById('expArea').value=txt;
+  document.getElementById('bkSize').textContent=(new Blob([txt]).size/1024).toFixed(1)+' KB';
+  document.getElementById('bkCash').textContent=fmtTL(calcBankroll());
+  let done=0;for(let d=1;d<=10;d++)(state.days[d]?.slots||[]).forEach(s=>{if(s.status==='won'||s.status==='lost')done++;});
+  document.getElementById('bkDone').textContent=done+' / 100';
+  document.getElementById('expMsg').textContent='';
+  switchBTab('exp');
+  document.getElementById('backupModal').classList.add('open');
+}
+
+function switchBTab(t){
+  document.getElementById('tabExp').className='tbtn'+(t==='exp'?' act':'');
+  document.getElementById('tabImp').className='tbtn'+(t==='imp'?' act':'');
+  document.getElementById('paneExp').style.display=t==='exp'?'block':'none';
+  document.getElementById('paneImp').style.display=t==='imp'?'block':'none';
+}
+
+function copyBackup(){
+  const el=document.getElementById('expArea');el.select();el.setSelectionRange(0,999999);
+  try{document.execCommand('copy');}catch(e){}
+  if(navigator.clipboard)navigator.clipboard.writeText(el.value).catch(()=>{});
+  document.getElementById('expMsg').textContent='✓ Yedek panoya kopyalandı!';
+}
+
+function downloadTxt(){
+  const txt=getBackupString(),a=document.createElement('a');
+  a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(txt);a.download='kasa10-yedek.txt';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  document.getElementById('expMsg').textContent='✓ kasa10-yedek.txt indirildi.';
+}
+
+async function shareChooser(){
+  const txt=getBackupString();copyBackup();
+  const file=new File([txt],'kasa10-yedek.txt',{type:'text/plain'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],title:'10 Günlük Kasa Yedeği'});document.getElementById('expMsg').textContent='✓ Paylaşım menüsü açıldı.';return;}catch(e){if(e.name==='AbortError')return;}
+  }
+  if(navigator.share){
+    try{await navigator.share({title:'10 Günlük Kasa Yedeği',text:txt});document.getElementById('expMsg').textContent='✓ Paylaşım menüsü açıldı.';return;}catch(e){if(e.name==='AbortError')return;}
+  }
+  downloadTxt();
+  setTimeout(()=>{window.location.href='intent:#Intent;action=android.intent.action.SEND;type=text/plain;S.android.intent.extra.TEXT='+encodeURIComponent(txt)+';end';},250);
+}
+
+function applyBackupObj(obj){
+  const curDay=state.day,curFilter=state.filter,d=obj.data||obj;
+  if(!d||!d.days)throw new Error('Geçersiz format');
+  state=Object.assign(state,d);state.day=curDay;state.filter=curFilter;
+  if(obj.aiModel)aiModel=Object.assign(aiModel,obj.aiModel);
+  saveAll();render(false);
+}
+
+function restoreText(){
+  try{applyBackupObj(JSON.parse(document.getElementById('impArea').value.trim()));document.getElementById('impMsg').textContent='✓ Yedek başarıyla geri yüklendi!';}
+  catch(e){document.getElementById('impMsg').textContent='✕ Geçersiz JSON verisi!';}
+}
+
+async function pasteAndRestore(){
+  try{const t=await navigator.clipboard.readText();document.getElementById('impArea').value=t;restoreText();}
+  catch(e){document.getElementById('impMsg').textContent='Yukarıdaki kutuya basılı tutup Yapıştır seçin.';}
+}
+
+function restoreFile(ev){
+  const f=ev.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=()=>{document.getElementById('impArea').value=r.result;restoreText();};r.readAsText(f);
+}
+
+function openStats(){
+  document.getElementById('dropMenu').classList.remove('open');
+  let won=0,lost=0,live=0,pend=0,oddSum=0;const bars=[];
+  for(let d=1;d<=10;d++){
+    let dw=0;
+    (state.days[d]?.slots||[]).forEach(s=>{
+      if(s.status==='won'){won++;dw++;oddSum+=s.matches.reduce((a,m)=>a*(Number(m.odd)||1),1);}
+      else if(s.status==='lost')lost++;else if(s.status==='live')live++;else pend++;
+    });
+    bars.push(`<div class="brow"><span style="width:48px">${d}. Gün</span><div class="btrack"><div class="bfill" style="width:${dw*10}%"></div></div><span>${dw}/10</span></div>`);
+  }
+  const rate=(won+lost)>0?((won/(won+lost))*100).toFixed(1):'0.0',avg=won>0?(oddSum/won).toFixed(2):'0.00';
+  document.getElementById('statsGrid').innerHTML=
+    `<div class="sbox"><div class="slbl">Kazanma Oranı</div><div class="sval pos">%${rate}</div></div>`+
+    `<div class="sbox"><div class="slbl">Ort. Tutan Oran</div><div class="sval">${avg}x</div></div>`+
+    `<div class="sbox"><div class="slbl">Tutan / Yatan</div><div class="sval">${won} / ${lost}</div></div>`+
+    `<div class="sbox"><div class="slbl">Canlı / Bekleyen</div><div class="sval">${live} / ${pend}</div></div>`;
+  document.getElementById('dayBars').innerHTML=bars.join('');
+  document.getElementById('statsModal').classList.add('open');
+}
+
+function toggleSound(){soundOn=!soundOn;sSet(KEY_SND,soundOn?'1':'0');render(false);}
+function forceRefresh(){document.getElementById('dropMenu').classList.remove('open');fetchPool();}
+function closeModals(){document.getElementById('backupModal').classList.remove('open');document.getElementById('statsModal').classList.remove('open');}
+
+document.getElementById('menuBtn').onclick=e=>{e.stopPropagation();document.getElementById('dropMenu').classList.toggle('open');};
+document.addEventListener('click',e=>{if(!e.target.closest('#dropMenu')&&!e.target.closest('#menuBtn'))document.getElementById('dropMenu').classList.remove('open');});
+window.addEventListener('pagehide',saveAll);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveAll();});
+
+migrateAndLoad();
+render(true);
+window.scrollTo(0,0);
+fetchPool();
+setInterval(fetchPool,15000);
+</script>
+</body>
+</html>
